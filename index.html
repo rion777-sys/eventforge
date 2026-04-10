@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventForge — Block-based Event Engine for Unity 2D</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #0D1117;
+      color: #E6EDF3;
+      font-family: 'Segoe UI', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      padding: 60px 40px 40px;
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #FFFFFF;
+    }
+
+    header p.tagline {
+      font-size: 1.3rem;
+      color: #8B949E;
+      margin-top: 12px;
+    }
+
+    header p.catch {
+      font-size: 1.1rem;
+      color: #00BFFF;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 14px 36px;
+      background-color: #00BFFF;
+      color: #0D1117;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background-color: #009FDF; }
+
+    /* SCREENSHOT */
+    .screenshot {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 40px;
+    }
+
+    .screenshot img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #30363D;
+    }
+
+    /* FEATURES */
+    .features {
+      max-width: 960px;
+      margin: 60px auto;
+      padding: 0 40px;
+    }
+
+    .features h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #FFFFFF;
+    }
+
+    .features ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 32px;
+    }
+
+    .features ul li::before {
+      content: "✦ ";
+      color: #00BFFF;
+    }
+
+    .features ul li {
+      font-size: 1rem;
+      color: #C9D1D9;
+    }
+
+    /* GETTING STARTED */
+    .getting-started {
+      max-width: 960px;
+      margin: 60px auto;
+      padding: 0 40px;
+    }
+
+    .getting-started h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #FFFFFF;
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      color: #C9D1D9;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      background-color: #00BFFF;
+      color: #0D1117;
+      font-weight: 700;
+      border-radius: 50%;
+      min-width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    /* REQUIREMENTS */
+    .requirements {
+      max-width: 960px;
+      margin: 60px auto;
+      padding: 0 40px;
+    }
+
+    .requirements h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #FFFFFF;
+    }
+
+    .requirements table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .requirements td {
+      padding: 10px 16px;
+      border: 1px solid #30363D;
+      color: #C9D1D9;
+      font-size: 0.95rem;
+    }
+
+    .requirements td:first-child {
+      color: #8B949E;
+      width: 200px;
+    }
+
+    /* CONTACT */
+    .contact {
+      max-width: 960px;
+      margin: 60px auto;
+      padding: 0 40px;
+    }
+
+    .contact h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+    }
+
+    .contact a {
+      color: #00BFFF;
+      text-decoration: none;
+    }
+
+    .contact a:hover { text-decoration: underline; }
+
+    /* FOOTER */
+    footer {
+      margin-top: 80px;
+      padding: 24px 40px;
+      border-top: 1px solid #21262D;
+      text-align: center;
+      color: #484F58;
+      font-size: 0.85rem;
+    }
+
+    /* DIVIDER */
+    .divider {
+      max-width: 960px;
+      margin: 0 auto;
+      border: none;
+      border-top: 1px solid #21262D;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>EventForge</h1>
+    <p class="tagline">Block-based Event Engine for Unity 2D</p>
+    <p class="catch">Build rich story events — no coding required.</p>
+    <a class="btn" href="#" id="asset-store-link">Get on Unity Asset Store</a>
+  </header>
+
+  <section class="screenshot">
+    <img src="EventForge.png" alt="EventForge Editor Screenshot" />
+  </section>
+
+  <hr class="divider" />
+
+  <section class="features">
+    <h2>Features</h2>
+    <ul>
+      <li>Visual block &amp; command editor</li>
+      <li>Dialog with typewriter effect</li>
+      <li>NPC &amp; player movement commands</li>
+      <li>Screen fade, flash, and shake</li>
+      <li>BGM control with fade in/out</li>
+      <li>Flag &amp; variable system</li>
+      <li>Choice branches &amp; jump logic</li>
+      <li>Cross-scene teleport support</li>
+      <li>Color tone filter effect</li>
+      <li>Works with Unity Built-in RP</li>
+    </ul>
+  </section>
+
+  <hr class="divider" />
+
+  <section class="getting-started">
+    <h2>Getting Started</h2>
+    <ol class="steps">
+      <li>Import the package and open <strong>Window &gt; EventForge</strong></li>
+      <li>Create an <strong>EventForge Asset</strong> (right-click in Project &gt; Create &gt; EventForge)</li>
+      <li>Add blocks and commands in the editor</li>
+      <li>Attach <strong>EventForgeExecutor</strong> to your NPC and assign the asset</li>
+      <li>Add the <strong>EventManager prefab</strong> to your scene</li>
+      <li>Press Play and trigger the event!</li>
+    </ol>
+  </section>
+
+  <hr class="divider" />
+
+  <section class="requirements">
+    <h2>Requirements</h2>
+    <table>
+      <tr><td>Unity Version</td><td>Unity 2022.3 or later (tested on Unity 6000.3)</td></tr>
+      <tr><td>Render Pipeline</td><td>Built-in Render Pipeline</td></tr>
+      <tr><td>Platform</td><td>Windows, macOS (editor only)</td></tr>
+      <tr><td>Dependencies</td><td>None</td></tr>
+    </table>
+  </section>
+
+  <hr class="divider" />
+
+  <section class="contact">
+    <h2>Support</h2>
+    <p>For questions and bug reports, please contact:<br />
+    <a href="mailto:cliffalloy.studio@gmail.com">cliffalloy.studio@gmail.com</a></p>
+  </section>
+
+  <footer>
+    &copy; 2026 CliffAlloy STUDIO. All rights reserved.
+  </footer>
+
+</body>
+</html>
